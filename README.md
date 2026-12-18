@@ -1,37 +1,89 @@
-# Trabajo de Grado.
-Implementación de algoritmos de inteligencia artificial para La categorización de retinopatía diabética, en el trabajo de grado de ingeniería de sistemas.
+# Categorización de retinopatía diabética
 
-## Pruebas. 
-las Pruebas realizadas son los de algoritmos evolutivos, backpropagation y SVM,
+Comparación de tres algoritmos de inteligencia artificial que clasifican un caso como positivo o negativo para retinopatía diabética, con una aplicación de escritorio para probarlos.
 
-### Pruebas de backpropagation.
-Las Pruebas de backpropagation se pueden encontrar en la carpeta "Pruebas Backpropagation", se realizaron pruebas con 19 y 38 neuronas.
+| Dato | Detalle |
+|---|---|
+| Trabajo de grado | Categorización de retinopatía diabética utilizando algoritmos de inteligencia artificial |
+| Autor | Héctor Fabio Ocampo Arbeláez |
+| Director | Carlos Andrés Delgado Saavedra |
+| Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
+| Año | 2018 |
+| Repositorios del trabajo | [C05-trabajoDeGrado](https://github.com/cardel-trabajos-de-grado/C05-trabajoDeGrado): código, datos, resultados y documento del trabajo |
+| Repositorio original | [hector2603/trabajoDeGrado](https://github.com/hector2603/trabajoDeGrado) |
 
-En cada archivo de texto, se puede encontrar todo el modelo, pesos de la capa oculta, pesos de la capa de salida, y la precisión del modelo con los datos de prueba.
+## De qué trata
 
-### Pruebas de algoritmo genéticos.
-Las Pruebas de algoritmos genéticos se encuentran en la carpeta "resultados evolutivos", como en los algoritmos genéticos se realizan varias pruebas, se divide en dos carpetas con los conjuntos de pruebas.
+La retinopatía diabética daña la retina y puede llevar a la ceguera. Un falso negativo en el diagnóstico deja al paciente sin tratamiento, y ese es el riesgo que el trabajo busca reducir. Su objetivo es categorizar la enfermedad, positiva o negativamente, a partir de características ya extraídas de imágenes de la retina.
 
-En el nombre de cada archivo de texto se encuentra el número que identifica las características de la prueba y después del guión "-" el número de la pruebas, donde 0 será la primer prueba y 1 la segunda prueba.
+El autor implementó una red neuronal entrenada con backpropagation, la misma red entrenada con un algoritmo genético y una máquina de soporte vectorial (SVM). También construyó una interfaz gráfica para probar los tres modelos.
 
-Las carácteristicas de cada prueba se puede encontrar en el documento pdf. donde la prueba 1 sería:
+## Cómo funciona
 
-Pruebas 1, Población: 50, Mutación: 8%, Reemplazo: Inserción, Escalado: No.
+**Datos.** El archivo `datos_retinopatia.arff` tiene 1151 registros con 19 características y una clase. Según el documento, provienen de las imágenes de la base Messidor: calidad de la imagen, microaneurismas, exudados, distancia entre la mácula y el disco óptico, entre otras. `Datos.py` convierte las 19 entradas en 55, porque pasa los conteos de microaneurismas a binario.
 
-En cada archivo de texto se podrá encontrar el modelo de los pesos. pesos de la capa oculta, pesos de la capa de salida, bias capa oculta, bias capa de salida, además de algunos datos importantes como fecha y hora del inicio de la ejecución, fecha y hora en que se encontró el modelo, generación en la que se encontró, el valor de la evaluación del cromosoma y por último el valor de la precisión,
+**Backpropagation.** El documento prueba entre 9 y 29 neuronas en la capa oculta, tres veces cada configuración, y escoge 19.
 
-## Ejecución.
-Para la ejecución del los algoritmos se necesita :
- * Python 3.7 
- * Numpy.
- * PyQt5
- * Matplotlib
- * Seaborn
- * SKlearn
- * Pickle
- * Pandas
+**Algoritmo genético.** Cada individuo contiene los pesos de la red. Se combinan población (50 o 100), mutación (8 % o 20 %), reemplazo (inserción o élite) y escalado.
 
-Los datos de entrenamiento ya están organizados en el proyecto, en el archivo datos_retinopatia.arff.
+**SVM.** Se comparan un kernel lineal y uno exponencial con scikit-learn.
 
-Para la ejecución del proyecto, se debe ejecutar el archivo Vistas/Main.py
+**Aplicación.** La ventana muestra la matriz de confusión, la precisión, la sensibilidad, la especificidad y la curva ROC de cada modelo. También clasifica un caso con valores escritos por el usuario.
 
+## Tecnologías
+
+Python 3.7, NumPy, PyQt5, Matplotlib, Seaborn, scikit-learn, Pandas y Pickle.
+
+## Estructura del repositorio
+
+| Ruta | Contenido |
+|---|---|
+| `Datos/`, `datos_retinopatia.arff` | Datos y su normalización |
+| `backpropagation/` | Red neuronal y su entrenamiento |
+| `Evolucion/` | Algoritmo genético |
+| `SVM/` | Modelos SVM guardados y curvas ROC |
+| `Vistas/` | Interfaz gráfica |
+| `Pruebas backpropagation/` | Resultados de la red con backpropagation |
+| `resultadosEvolutivos/`, `Generaciones/` | Resultados del algoritmo genético |
+| `Documento Trabajo de Grado.pdf` | Documento del trabajo |
+
+Cada archivo de `Pruebas backpropagation/` guarda un modelo completo: los pesos de la capa oculta, los de la capa de salida y la precisión. La carpeta incluye pruebas con 19 y 38 neuronas.
+
+Los archivos de `resultadosEvolutivos/` guardan además los bias, la fecha de inicio, la fecha y la generación en que apareció el modelo, la evaluación del cromosoma y la precisión. El número del nombre identifica la configuración de la prueba y el que sigue al guion, la repetición: 0 es la primera y 1 la segunda. Las configuraciones están en el documento. La prueba 2, por ejemplo, usa población de 50, mutación del 8 %, reemplazo por inserción y ningún escalado.
+
+## Cómo ejecutarlo
+
+Los pasos salen del código y no se volvieron a probar.
+
+```bash
+pip install numpy pyqt5 matplotlib seaborn scikit-learn pandas
+cd Vistas
+PYTHONPATH=.. python Main.py
+```
+
+Los programas leen los datos y los modelos con rutas relativas como `../SVM/`, de modo que se ejecutan desde una subcarpeta. Los modelos SVM se guardaron con Pickle y pueden exigir una versión de scikit-learn de la época.
+
+## Resultados
+
+La comparación final del documento (capítulo 8) deja estas cifras:
+
+| Técnica | Cifra del documento |
+|---|---|
+| Backpropagation | 94 % (área bajo la curva ROC) |
+| Algoritmo genético | 86 % |
+| SVM con kernel lineal | 80 % |
+
+En las pruebas del capítulo 6, la red con 19 neuronas alcanzó una precisión máxima de 91,6 % y un promedio de 85,92 %. El SVM lineal obtuvo allí 72,7 %.
+
+El SVM se entrenó 60 veces más rápido que las redes: 5 minutos frente a 5 horas.
+
+## Limitaciones
+
+- En el código publicado, la precisión de backpropagation se calcula sobre todos los datos. El documento describe una partición de 80 % para entrenar y 20 % para probar.
+- `PruebaSVM.py` reserva el 80 % de los datos para la prueba (`test_size=.8`) y entrena con el 20 % restante.
+- El sistema no procesa imágenes: recibe las 19 características ya calculadas.
+- No hay un archivo de dependencias ni pruebas automáticas.
+
+## Licencia
+
+GNU General Public License, versión 3. El texto está en `LICENSE`.
