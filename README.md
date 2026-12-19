@@ -11,6 +11,7 @@ Comparación de tres algoritmos de inteligencia artificial que clasifican un cas
 | Año | 2018 |
 | Repositorios del trabajo | [C05-trabajoDeGrado](https://github.com/cardel-trabajos-de-grado/C05-trabajoDeGrado): código, datos, resultados y documento del trabajo |
 | Repositorio original | [hector2603/trabajoDeGrado](https://github.com/hector2603/trabajoDeGrado) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C05-retinopatia-web/ |
 
 ## De qué trata
 
